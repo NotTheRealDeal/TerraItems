@@ -1,0 +1,11 @@
+{
+  "Type": "TeleportSpawn",
+  "Effects": {
+    "Particles": [
+      {
+        "TargetEntityPart": "Entity",
+        "SystemId": "RecallParticles"
+      }
+    ]
+  }
+}
