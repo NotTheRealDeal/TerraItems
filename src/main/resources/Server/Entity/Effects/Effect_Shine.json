@@ -1,0 +1,14 @@
+{
+  "Duration": 600,
+  "OverlapBehavior": "Overwrite",
+  "ValueType": "Absolute",
+  "RawStatModifiers": {
+    "Brightness": [
+      {
+        "CalculationType": "Additive",
+        "Amount": 1
+      }
+    ]
+  },
+  "StatusEffectIcon": "UI/StatusEffects/Shine.png"
+}

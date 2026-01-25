@@ -1,0 +1,11 @@
+{
+  "RequireNewClick": true,
+  "Interactions": [
+    {
+      "Type": "Condition",
+      "Crouching": false,
+      "Failed": "Block_Secondary",
+      "Next": "Charge_Potion_Fast"
+    }
+  ]
+}

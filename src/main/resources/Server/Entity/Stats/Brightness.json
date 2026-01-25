@@ -1,0 +1,11 @@
+{
+  "ResetType": "MaxValue",
+  "Shared": true,
+  "Regenerating": [
+    {
+      "Amount": 0.125,
+      "RegenType": "Percentage",
+      "ClampAtZero": true
+    }
+  ]
+}

@@ -3,10 +3,7 @@ package net.ntrdeal.terraitems.interactions;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.math.vector.Vector3d;
-import com.hypixel.hytale.math.vector.Vector3f;
 import com.hypixel.hytale.protocol.InteractionType;
-import com.hypixel.hytale.server.core.asset.type.gameplay.respawn.HomeOrSpawnPoint;
 import com.hypixel.hytale.server.core.entity.InteractionContext;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
@@ -25,10 +22,14 @@ public class TeleportToSpawnInteraction extends SimpleInstantInteraction {
     protected void firstRun(@Nonnull InteractionType type, @Nonnull InteractionContext context, @Nonnull CooldownHandler cooldownHandler) {
         Ref<EntityStore> ref = context.getEntity();
         if (context.getCommandBuffer() instanceof CommandBuffer<EntityStore> commandBuffer && commandBuffer.getComponent(ref, Player.getComponentType()) instanceof Player player && player.getWorld() instanceof World world) {
-            HomeOrSpawnPoint.INSTANCE.respawnPlayer(world, ref, commandBuffer);
-            Vector3d pos = Player.getRespawnPosition(ref, world.getName(), commandBuffer).getPosition();
-            Vector3f rot = commandBuffer.getComponent(ref, HeadRotation.getComponentType()) instanceof HeadRotation rotation ? rotation.getRotation() : Vector3f.NORTH;
-            commandBuffer.addComponent(ref, Teleport.getComponentType(), Teleport.createForPlayer(world, pos, rot));
+
+            Player.getRespawnPosition(ref, world.getName(), commandBuffer).thenAcceptAsync(transform -> {
+                if (ref.isValid()) {
+                    Teleport teleport = Teleport.createForPlayer(transform);
+                    if (ref.getStore().getComponent(ref, HeadRotation.getComponentType()) instanceof HeadRotation rotation) teleport.setHeadRotation(rotation.getRotation());
+                    ref.getStore().addComponent(ref, Teleport.getComponentType(), teleport);
+                }
+            }, world);
         }
     }
 }

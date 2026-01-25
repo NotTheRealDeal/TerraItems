@@ -36,19 +36,15 @@
     "Input": [
       {
         "ItemId": "Potion_Empty",
-        "Quantity": 1
-      },
-      {
-        "ItemId": "Plant_Crop_Mana3",
         "Quantity": 3
       },
       {
-        "ItemId": "Plant_Crop_Mana1",
-        "Quantity": 2
+        "ItemId": "Plant_Crop_Mana2",
+        "Quantity": 4
       },
       {
-        "ItemId": "Plant_Crop_Mana2",
-        "Quantity": 1
+        "ItemId": "Plant_Crop_Mana3",
+        "Quantity": 2
       }
     ],
     "BenchRequirement": [
@@ -57,14 +53,25 @@
         "Type": "Crafting",
         "Categories": [
           "Alchemy_Potions"
-        ],
-        "RequiredTierLevel": 2
+        ]
       }
     ],
-    "OutputQuantity": 1,
+    "OutputQuantity": 3,
     "TimeSeconds": 1
   },
   "InteractionVars": {
+    "RemoveEffect": {
+      "Interactions": [
+        {
+          "Type": "Simple"
+        }
+      ]
+    },
+    "Effect": {
+      "Interactions": [
+        "TeleportToSpawn"
+      ]
+    },
     "ConsumeSFX": {
       "Interactions": [
         {
@@ -133,71 +140,8 @@
   "Scale": 2,
   "MaxStack": 10,
   "DropOnDeath": true,
-  "Quality": "Uncommon",
   "Interactions": {
-    "Secondary": {
-      "RequireNewClick": true,
-      "Interactions": [
-        {
-          "Type": "Condition",
-          "Crouching": false,
-          "Failed": "Block_Secondary",
-          "Next": {
-            "Type": "Serial",
-            "Interactions": [
-              {
-                "Type": "Replace",
-                "Var": "ConsumeSFX",
-                "DefaultValue": {
-                  "Interactions": [
-                    "Consume_SFX"
-                  ]
-                }
-              },
-              {
-                "Type": "Charging",
-                "HorizontalSpeedMultiplier": 0.4,
-                "Next": {
-                  "5.0": {
-                    "Type": "ModifyInventory",
-                    "AdjustHeldItemQuantity": -1,
-                    "Next": {
-                      "Type": "Serial",
-                      "Interactions": [
-                        {
-                          "Type": "Replace",
-                          "DefaultOk": true,
-                          "Var": "ConsumedSFX",
-                          "DefaultValue": {
-                            "Interactions": [
-                              "Consumed_SFX"
-                            ]
-                          }
-                        },
-                        "TeleportToSpawn",
-                        {
-                          "Type": "Simple",
-                          "RunTime": 0.2
-                        }
-                      ]
-                    },
-                    "RequiredGameMode": "Adventure"
-                  }
-                },
-                "FailOnDamage": true,
-                "Failed": {
-                  "Type": "Simple"
-                },
-                "Effects": {
-                  "ClearAnimationOnFinish": true,
-                  "ClearSoundEventOnFinish": true,
-                  "ItemAnimationId": "Consume"
-                }
-              }
-            ]
-          }
-        }
-      ]
-    }
+    "Primary": "Block_Primary",
+    "Secondary": "Consume_Potion_Fast"
   }
 }

@@ -4,12 +4,8 @@ plugins {
 }
 
 group = "net.ntrdeal.terraitems"
-version = "1.0.1"
+version = "1.1.0"
 val javaVersion = 25
-
-val appData = System.getenv("APPDATA") ?: (System.getenv("HOME") + "/.var/app/com.hypixel.HytaleLauncher/data")
-val hytaleAssets = file("$appData/Hytale/install/release/package/game/latest/Assets.zip")
-
 
 repositories {
     mavenCentral()
@@ -21,12 +17,11 @@ repositories {
 dependencies {
     compileOnly(libs.jetbrains.annotations)
     compileOnly(libs.jspecify)
+}
 
-    if (hytaleAssets.exists()) {
-        compileOnly(files(hytaleAssets))
-    } else {
-        logger.warn("Hytale Assets.zip not found at: ${hytaleAssets.absolutePath}")
-    }
+hytale {
+     addAssetsDependency = true
+    // updateChannel = "pre-release"
 }
 
 java {
@@ -59,10 +54,6 @@ tasks.named<ProcessResources>("processResources") {
     inputs.properties(replaceProperties)
 }
 
-hytale {
-
-}
-
 tasks.withType<Jar> {
     manifest {
         attributes["Specification-Title"] = rootProject.name
@@ -76,7 +67,8 @@ tasks.withType<Jar> {
 }
 
 publishing {
-    repositories {}
+    repositories {
+    }
 
     publications {
         create<MavenPublication>("maven") {
@@ -99,11 +91,15 @@ val syncAssets = tasks.register<Copy>("syncAssets") {
     into("src/main/resources")
     exclude("manifest.json")
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
-    doLast { println("✅ Assets successfully synced from Game to Source Code!") }
+
+    doLast {
+        println("✅ Assets successfully synced from Game to Source Code!")
+    }
 }
 
 afterEvaluate {
     val targetTask = tasks.findByName("runServer") ?: tasks.findByName("server")
+
     if (targetTask != null) {
         targetTask.finalizedBy(syncAssets)
         logger.lifecycle("✅ specific task '${targetTask.name}' hooked for auto-sync.")

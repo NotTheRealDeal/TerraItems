@@ -1,4 +1,5 @@
 items.Potion_Recall.name = Recall Potion
-items.Potion_Recall.description = Returns you to your spawn point.
+items.Potion_Recall.description = Teleports you home
 
-items.Weapon_Terra_Blade.name = Terra Blade
+items.Potion_Shine.name = Shine Potion
+items.Potion_Shine.description = Emits an aura of light
